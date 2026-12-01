@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- Este archivo es todo el sitio web.
+     Este texto es un comentario: una nota para personas que el navegador no muestra. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ER Peinados</title>
+
+  <!-- ESTILO: colores, letras y espacios.
+       #0d7980 es el turquesa de tu logo. Prueba cambiarlo y mira qué pasa. -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      color: #24343a;
+      background: #ffffff;
+      line-height: 1.6;
+    }
+    header {
+      background: #0d7980;
+      color: white;
+      text-align: center;
+      padding: 32px 16px 48px;
+    }
+    header img { width: 240px; max-width: 70%; }
+    header p { margin: 8px 0 24px; font-size: 1.1rem; }
+    main { max-width: 720px; margin: 0 auto; padding: 16px; }
+    section { margin: 40px 0; }
+    h2 { color: #0d7980; border-bottom: 2px solid #cfe6e7; padding-bottom: 4px; }
+    h3 { margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 10px 4px; border-bottom: 1px solid #e6eeef; vertical-align: top; }
+    td.precio { text-align: right; font-weight: bold; white-space: nowrap; }
+    .nota { color: #5b6b70; font-size: 0.95rem; }
+    .boton {
+      display: inline-block;
+      background: white;
+      color: #0d7980;
+      padding: 12px 28px;
+      border-radius: 24px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .espacio-reserva {
+      border: 2px dashed #8fc3c6;
+      padding: 32px;
+      text-align: center;
+      color: #5b6b70;
+    }
+    footer { background: #0d7980; color: white; text-align: center; padding: 24px 16px; font-size: 0.9rem; }
+  </style>
+</head>
+
+<body>
+  <!-- PARTE DE ARRIBA: logo y botón para reservar -->
+  <header>
+    <img src="images/logo-recortado.png" alt="ER Peinados">
+    <p>Peinados para novias, madrinas y eventos en Santiago</p>
+    <a class="boton" href="#reservar">Reservar hora</a>
+  </header>
+
+  <main>
+    <!-- SERVICIOS: cada tr es una fila de la tabla. Copia una fila para agregar un servicio. -->
+    <section>
+      <h2>Servicios</h2>
+
+      <h3>Novia</h3>
+      <table>
+        <tr><td>Peinado de novia, incluye prueba de peinado. A domicilio.</td><td class="precio">$200.000</td></tr>
+      </table>
+
+      <h3>Madrina</h3>
+      <table>
+        <tr><td>Con prueba de peinado. A domicilio.</td><td class="precio">$180.000</td></tr>
+        <tr><td>Sin prueba de peinado. A domicilio.</td><td class="precio">$100.000</td></tr>
+      </table>
+      <p class="nota">Se aconseja hacer prueba de peinado.</p>
+
+      <h3>Social</h3>
+      <table>
+        <tr><td>A domicilio</td><td class="precio">$60.000</td></tr>
+        <tr><td>En mi casa</td><td class="precio">$50.000</td></tr>
+      </table>
+      <p class="nota">Precios en pesos chilenos (CLP).</p>
+    </section>
+
+    <!-- HORARIOS Y LUGAR -->
+    <section>
+      <h2>Horarios y lugar</h2>
+      <p><strong>Peinados:</strong> viernes de 13:00 a 18:00 y sábados de 10:00 a 18:00.<br>
+         <strong>Pruebas de peinado:</strong> lunes y miércoles de 18:00 a 20:00, a domicilio.<br>
+         <strong>Servicio a domicilio en:</strong> Vitacura, Las Condes y Lo Barnechea.</p>
+    </section>
+
+    <!-- RESERVA: aquí irá el calendario de reservas (Cal.com) cuando tengamos tu enlace -->
+    <section id="reservar">
+      <h2>Reservar hora</h2>
+      <div class="espacio-reserva">
+        Aquí aparecerá el calendario para reservar.
+      </div>
+    </section>
+
+    <!-- TÉRMINOS Y CONDICIONES -->
+    <section>
+      <h2>Términos y condiciones</h2>
+
+      <h3>Reserva</h3>
+      <p>Para confirmar la reserva se debe abonar el 50% del servicio.
+         La semana del servicio se pedirá el 50% restante.</p>
+
+      <h3>Cambios de fecha y cancelaciones</h3>
+      <p>Si la clienta cancela el peinado no tendrá reembolso.
+         Si la hora es cancelada por la peinadora se devolverá el 100%.
+         En caso de cancelación por fuerza mayor será conversado.</p>
+
+      <h3>Pruebas</h3>
+      <p>Se realizan a domicilio los días lunes y miércoles de 18:00 a 20:00
+         en Vitacura, Lo Barnechea y Las Condes.</p>
+
+      <h3>Condiciones a domicilio</h3>
+      <p>El servicio es a domicilio en las siguientes comunas: Vitacura, Las Condes y Lo Barnechea.</p>
+    </section>
+  </main>
+
+  <footer>
+    ER Peinados · Santiago, Chile
+  </footer>
+</body>
+</html>
