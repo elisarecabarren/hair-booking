@@ -17,14 +17,29 @@
       background: #ffffff;
       line-height: 1.6;
     }
+    /* Hace que los botones bajen suavemente hasta cada sección */
+    html { scroll-behavior: smooth; }
+
+    /* PORTADA: ocupa toda la pantalla (100vh = 100% del alto de la pantalla) */
     header {
       background: #0d7980;
       color: white;
       text-align: center;
-      padding: 32px 16px 48px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding: 32px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
-    header img { width: 240px; max-width: 70%; }
-    header p { margin: 8px 0 24px; font-size: 1.1rem; }
+    header img { width: 420px; max-width: 90%; }
+    /* Los 3 botones en una línea, letra blanca sin fondo, separados por | */
+    .botones { margin-top: 32px; display: flex; justify-content: center; align-items: center; white-space: nowrap; font-size: 0.95rem; }
+    .botones a { color: white; text-decoration: none; padding: 8px 10px; }
+    .botones a:hover { text-decoration: underline; }
+    .botones span { opacity: 0.7; }
+    .bajar { margin-top: 40px; font-size: 1.6rem; color: white; text-decoration: none; opacity: 0.8; }
     main { max-width: 720px; margin: 0 auto; padding: 16px; }
     section { margin: 40px 0; }
     h2 { color: #0d7980; border-bottom: 2px solid #cfe6e7; padding-bottom: 4px; }
@@ -53,16 +68,22 @@
 </head>
 
 <body>
-  <!-- PARTE DE ARRIBA: logo y botón para reservar -->
+  <!-- PORTADA: logo en pantalla completa y 3 botones -->
   <header>
     <img src="images/logo-recortado.png" alt="ER Peinados">
-    <a class="boton" href="#reservar">Reservar hora</a>
+    <!-- Cada botón lleva a una sección: href="#precios" salta a la sección con id="precios" -->
+    <div class="botones">
+      <a href="#precios">Precios</a><span>|</span>
+      <a href="#reservar">Reservar</a><span>|</span>
+      <a href="#terminos">Términos y Condiciones</a>
+    </div>
+    <a class="bajar" href="#precios" aria-label="Bajar">&#8595;</a>
   </header>
 
   <main>
     <!-- SERVICIOS: cada tr es una fila de la tabla. Copia una fila para agregar un servicio. -->
-    <section>
-      <h2>Servicios</h2>
+    <section id="precios">
+      <h2>Servicios y precios</h2>
 
       <h3>Novia</h3>
       <table>
@@ -84,12 +105,11 @@
       <p class="nota">Precios en pesos chilenos (CLP).</p>
     </section>
 
-    <!-- HORARIOS Y LUGAR -->
+    <!-- HORARIOS DISPONIBLES -->
     <section>
-      <h2>Horarios y lugar</h2>
-      <p><strong>Peinados:</strong> viernes de 13:00 a 18:00 y sábados de 10:00 a 18:00.<br>
-         <strong>Pruebas de peinado:</strong> lunes y miércoles de 18:00 a 20:00, a domicilio.<br>
-         <strong>Servicio a domicilio en:</strong> Vitacura, Las Condes y Lo Barnechea.</p>
+      <h2>Horarios Disponibles</h2>
+      <p><strong>Peinados:</strong> viernes de 13:00 a 18:00 y sábados de 10:00 a 18:00<br>
+         <strong>Pruebas de peinados:</strong> lunes y miércoles de 18:00 a 20:00. A domicilio.</p>
     </section>
 
     <!-- RESERVA: aquí irá el calendario de reservas (Cal.com) cuando tengamos tu enlace -->
@@ -101,7 +121,7 @@
     </section>
 
     <!-- TÉRMINOS Y CONDICIONES -->
-    <section>
+    <section id="terminos">
       <h2>Términos y condiciones</h2>
 
       <h3>Reserva</h3>
