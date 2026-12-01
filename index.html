@@ -58,12 +58,6 @@
       text-decoration: none;
       font-weight: bold;
     }
-    .espacio-reserva {
-      border: 2px dashed #8fc3c6;
-      padding: 32px;
-      text-align: center;
-      color: #5b6b70;
-    }
     footer { background: #0d7980; color: white; text-align: center; padding: 24px 16px; font-size: 0.9rem; }
   </style>
 </head>
@@ -116,12 +110,21 @@
          <strong>Pruebas de peinados:</strong> lunes y miércoles de 18:00 a 20:00. A domicilio.</p>
     </section>
 
-    <!-- RESERVA: aquí irá el calendario de reservas (Cal.com) cuando tengamos tu enlace -->
+    <!-- RESERVA: calendario de Cal.com -->
     <section id="reservar">
       <h2>Reservar hora</h2>
-      <div class="espacio-reserva">
-        Aquí aparecerá el calendario para reservar.
-      </div>
+      <!-- Calendario de Cal.com: este código lo da Cal.com para "insertar" tu calendario en una página.
+           calLink es tu enlace de Cal.com (lo que va después de cal.com/). -->
+      <div id="calendario-cal" style="width:100%; min-height:600px; overflow:auto"></div>
+      <script type="text/javascript">
+        (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("inline", { elementOrSelector: "#calendario-cal", calLink: "elisa-recabarren-xwqbiu", layout: "month_view" });
+        Cal("ui", { styles: { branding: { brandColor: "#0d7980" } }, layout: "month_view" });
+      </script>
+      <!-- Por si el calendario no carga: un enlace directo -->
+      <p class="nota" style="text-align:center">¿No ves el calendario?
+        <a href="https://cal.com/elisa-recabarren-xwqbiu" target="_blank" style="color:#0d7980">Reserva aquí</a>.</p>
     </section>
 
     <!-- TÉRMINOS Y CONDICIONES -->
