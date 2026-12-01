@@ -35,7 +35,11 @@
     }
     header img { width: 420px; max-width: 90%; }
     header p { margin: 8px 0 32px; font-size: 1.1rem; }
-    .botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    /* Los 3 botones en una línea, letra blanca sin fondo, separados por | */
+    .botones { display: flex; justify-content: center; align-items: center; white-space: nowrap; font-size: 0.95rem; }
+    .botones a { color: white; text-decoration: none; padding: 8px 10px; }
+    .botones a:hover { text-decoration: underline; }
+    .botones span { opacity: 0.7; }
     .bajar { margin-top: 40px; font-size: 1.6rem; color: white; text-decoration: none; opacity: 0.8; }
     main { max-width: 720px; margin: 0 auto; padding: 16px; }
     section { margin: 40px 0; }
@@ -71,9 +75,9 @@
     <p>Peinados para novias, madrinas y eventos en Santiago</p>
     <!-- Cada botón lleva a una sección: href="#precios" salta a la sección con id="precios" -->
     <div class="botones">
-      <a class="boton" href="#precios">Precios</a>
-      <a class="boton" href="#reservar">Reservar</a>
-      <a class="boton" href="#terminos">Términos y condiciones</a>
+      <a href="#precios">Precios</a><span>|</span>
+      <a href="#reservar">Reservar</a><span>|</span>
+      <a href="#terminos">Términos y Condiciones</a>
     </div>
     <a class="bajar" href="#precios" aria-label="Bajar">&#8595;</a>
   </header>
